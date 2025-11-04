@@ -1,0 +1,12 @@
+<script>
+const target = "https://mock-skiptrace.hello-daf.workers.dev";
+const qs = window.location.search; // passes ?name=...&address=...
+fetch(target + qs)
+  .then(r => r.text())
+  .then(t => {
+    document.body.innerText = t;
+  })
+  .catch(e => {
+    document.body.innerText = "Proxy error: " + e;
+  });
+</script>
